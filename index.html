@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peta Konsep Bakteri Kelas X SMA — Laboratorium Mikroskopis Interaktif</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Latar belakang simulasi mikroskop realistis (HTML5 Canvas) -->
+  <canvas id="microscopeCanvas"></canvas>
+
+  <!-- Efek optik vignette lensa mikroskop -->
+  <div class="lens-vignette"></div>
+
+  <!-- Header & Kontrol Mikroskop -->
+  <header class="top-bar glass-panel">
+    <div class="brand">
+      <div class="brand-badge">
+        <span class="pulse-dot"></span>
+        <span>BIOLOGI KELAS X SMA</span>
+      </div>
+      <h1>Peta Konsep <span class="highlight">BAKTERI</span></h1>
+      <p class="subtitle">"Bakteri kecil, peran besar bagi kehidupan!" — Eksplorasi Interaktif Berbasis Mikroskop</p>
+    </div>
+
+    <div class="microscope-controls">
+      <div class="control-group">
+        <label for="zoomSlider">Perbesaran Lensa: <strong id="zoomValue">400x</strong></label>
+        <input type="range" id="zoomSlider" min="100" max="1000" step="50" value="400" />
+      </div>
+      <div class="control-group">
+        <label>Filter Pewarnaan Gram:</label>
+        <div class="btn-group">
+          <button class="filter-btn active" data-filter="normal">Alami</button>
+          <button class="filter-btn" data-filter="gram-pos">Gram + (Ungu)</button>
+          <button class="filter-btn" data-filter="gram-neg">Gram - (Merah Muda)</button>
+        </div>
+      </div>
+      <button id="quizToggleBtn" class="action-btn">
+        <span>🧪 Uji Pemahaman</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Navigasi Cabang Peta Konsep -->
+  <nav class="topic-nav">
+    <button class="nav-pill active" data-target="all">Semua Peta Konsep</button>
+    <button class="nav-pill" data-target="pengertian">Pengertian & Ciri Umum</button>
+    <button class="nav-pill" data-target="struktur">Struktur Sel (3D/Interaktif)</button>
+    <button class="nav-pill" data-target="klasifikasi">Klasifikasi Bakteri</button>
+    <button class="nav-pill" data-target="reproduksi">Simulasi Reproduksi</button>
+    <button class="nav-pill" data-target="metabolisme">Metabolisme & Nutrisi</button>
+    <button class="nav-pill" data-target="peran">Peran & Pencegahan</button>
+  </nav>
+
+  <!-- Konten Utama -->
+  <main class="container">
+    <!-- SECTION 1: PENGERTIAN & CIRI-CIRI UMUM -->
+    <section class="concept-section" data-category="pengertian">
+      <div class="grid-2">
+        <article class="card glass-panel theme-purple">
+          <div class="card-header">
+            <span class="pill-tag tag-purple">Konsep Inti</span>
+            <h2>Pengertian Bakteri</h2>
+          </div>
+          <p class="lead-text">
+            <strong>Bakteri</strong> adalah mikroorganisme bersel tunggal (<em>uniseluler</em>) yang termasuk dalam kingdom <strong>Monera</strong>, memiliki ukuran sangat kecil, berkembang biak dengan cepat, dan dapat hidup di berbagai lingkungan.
+          </p>
+          <div class="stat-row">
+            <div class="stat-box">
+              <span class="stat-num">0,1 – 5 µm</span>
+              <span class="stat-label">Ukuran Mikroskopis</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">Prokariotik</span>
+              <span class="stat-label">Tanpa Membran Inti</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">Monera</span>
+              <span class="stat-label">Klasifikasi Kingdom</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card glass-panel theme-blue">
+          <div class="card-header">
+            <span class="pill-tag tag-blue">Karakteristik</span>
+            <h2>Ciri-ciri Umum Bakteri</h2>
+          </div>
+          <ul class="feature-list">
+            <li><span class="bullet-icon">🔬</span> <strong>Uniseluler</strong> (bersel tunggal) dengan ukuran sangat kecil (± 0,1 – 5 µm).</li>
+            <li><span class="bullet-icon">🧬</span> <strong>Prokariotik</strong> (tidak memiliki membran inti sel).</li>
+            <li><span class="bullet-icon">🛡️</span> Memiliki <strong>dinding sel</strong> yang tersusun atas <em>peptidoglikan</em>.</li>
+            <li><span class="bullet-icon">🌍</span> <strong>Kosmopolit</strong>: hidup di berbagai tempat (air, tanah, udara, hingga tubuh makhluk hidup).</li>
+            <li><span class="bullet-icon">⚡</span> <strong>Berkembang biak dengan cepat</strong> pada kondisi optimal.</li>
+            <li><span class="bullet-icon"> капсула</span> Sebagian dapat membentuk <strong>endospora</strong> untuk bertahan di lingkungan ekstrem.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: STRUKTUR DAN BAGIAN-BAGIAN SEL BAKTERI INTERAKTIF -->
+    <section class="concept-section" data-category="struktur">
+      <article class="card glass-panel theme-orange">
+        <div class="card-header flex-between">
+          <div>
+            <span class="pill-tag tag-orange">Anatomi Mikroskopis</span>
+            <h2>Struktur dan Bagian-bagian Sel Bakteri</h2>
+            <p class="hint-text">Klik bagian pada diagram sel bakteri di sebelah kiri atau pilih tombol organel untuk melihat fungsi dan animasi sorotannya.</p>
+          </div>
+          <button id="toggleFlagellaBtn" class="mini-btn">🌊 Aktifkan Gerak Flagelum</button>
+        </div>
+
+        <div class="anatomy-layout">
+          <!-- SVG Interaktif Anatomi Bakteri -->
+          <div class="cell-stage">
+            <svg id="bacteriaSvg" viewBox="0 0 620 340" class="bacteria-svg">
+              <defs>
+                <radialGradient id="cytoplasmGrad" cx="45%" cy="45%" r="60%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#0284c7" stop-opacity="0.75" />
+                </radialGradient>
+                <linearGradient id="capsuleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fbbf24" />
+                  <stop offset="100%" stop-color="#d97706" />
+                </linearGradient>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                  <feMerge>
+                    <feMergeNode in="coloredBlur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Flagelum -->
+              <g id="part-flagelum" class="organelle-group" data-part="flagelum">
+                <path id="flagellumPath" d="M 415 190 Q 475 155, 520 195 T 605 185" fill="none" stroke="#3b82f6" stroke-width="7" stroke-linecap="round"/>
+                <path id="flagellumCore" d="M 415 190 Q 475 155, 520 195 T 605 185" fill="none" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+
+              <!-- Pili (Rambut halus di sekeliling sel) -->
+              <g id="part-pili" class="organelle-group" data-part="pili" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" fill="none">
+                <path d="M 110 120 Q 85 105 70 112" />
+                <path d="M 100 155 Q 72 150 60 160" />
+                <path d="M 105 195 Q 75 205 65 215" />
+                <path d="M 135 230 Q 115 250 105 262" />
+                <path d="M 185 248 Q 175 275 168 288" />
+                <path d="M 245 252 Q 245 280 242 292" />
+                <path d="M 305 248 Q 312 275 318 286" />
+                <path d="M 365 232 Q 380 255 390 264" />
+                <path d="M 145 92 Q 130 68 122 58" />
+                <path d="M 205 82 Q 200 55 196 42" />
+                <path d="M 270 82 Q 272 54 275 42" />
+                <path d="M 335 90 Q 345 65 352 55" />
+                <path d="M 390 115 Q 412 98 424 92" />
+              </g>
+
+              <!-- Kapsul (Lapisan terluar) -->
+              <g id="part-kapsul" class="organelle-group" data-part="kapsul">
+                <rect x="102" y="82" width="320" height="170" rx="85" fill="url(#capsuleGrad)" stroke="#fef08a" stroke-width="2.5"/>
+              </g>
+
+              <!-- Dinding Sel -->
+              <g id="part-dinding" class="organelle-group" data-part="dinding">
+                <rect x="116" y="95" width="292" height="144" rx="72" fill="#f97316" stroke="#fed7aa" stroke-width="2"/>
+              </g>
+
+              <!-- Membran Plasma -->
+              <g id="part-membran" class="organelle-group" data-part="membran">
+                <rect x="128" y="106" width="268" height="122" rx="61" fill="url(#cytoplasmGrad)" stroke="#bae6fd" stroke-width="3"/>
+              </g>
+
+              <!-- Nukleoid (DNA sirkuler kusut) -->
+              <g id="part-nukleoid" class="organelle-group" data-part="nukleoid">
+                <path d="M 195 165 C 185 135, 235 125, 245 155 C 255 185, 210 195, 225 160 C 240 125, 295 130, 285 165 C 275 200, 325 190, 320 158 C 315 130, 265 140, 270 172 C 275 202, 205 198, 195 165 Z"
+                      fill="none" stroke="#f43f5e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 210 155 C 225 135, 275 142, 265 170 C 255 195, 305 185, 302 155"
+                      fill="none" stroke="#fda4af" stroke-width="2" stroke-dasharray="4 3"/>
+              </g>
+
+              <!-- Ribosom (Titik-titik sintesis protein) -->
+              <g id="part-ribosom" class="organelle-group" data-part="ribosom" fill="#e879f9">
+                <circle cx="162" cy="148" r="4.5" />
+                <circle cx="174" cy="182" r="4" />
+                <circle cx="155" cy="170" r="3.5" />
+                <circle cx="245" cy="126" r="4" />
+                <circle cx="295" cy="128" r="4.5" />
+                <circle cx="348" cy="145" r="4.5" />
+                <circle cx="355" cy="178" r="4" />
+                <circle cx="332" cy="196" r="4.5" />
+                <circle cx="235" cy="204" r="4" />
+                <circle cx="192" cy="200" r="3.5" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Panel Detail Organel -->
+          <div class="organelle-inspector">
+            <div class="organelle-buttons" id="organelleBtns">
+              <button class="org-btn active" data-part="kapsul">1. Kapsul</button>
+              <button class="org-btn" data-part="dinding">2. Dinding Sel</button>
+              <button class="org-btn" data-part="membran">3. Membran Plasma</button>
+              <button class="org-btn" data-part="ribosom">4. Ribosom</button>
+              <button class="org-btn" data-part="nukleoid">5. Nukleoid (DNA)</button>
+              <button class="org-btn" data-part="pili">6. Pili</button>
+              <button class="org-btn" data-part="flagelum">7. Flagelum</button>
+            </div>
+
+            <div class="inspector-card" id="inspectorDetail">
+              <div class="inspector-badge">Lapisan Pelindung Terluar</div>
+              <h3 id="orgTitle">Kapsul</h3>
+              <p id="orgFunc"><strong>Fungsi Utama:</strong> Melindungi sel bakteri dari kekeringan, fagositosis sel inang, dan kondisi lingkungan yang merugikan.</p>
+              <p id="orgExtra" class="org-note">Tersusun atas lapisan polisakarida atau polipeptida kental yang menyelimuti bagian luar dinding sel.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 3: KLASIFIKASI BAKTERI -->
+    <section class="concept-section" data-category="klasifikasi">
+      <article class="card glass-panel theme-green">
+        <div class="card-header">
+          <span class="pill-tag tag-green">Taksonomi & Morfologi</span>
+          <h2>Klasifikasi Bakteri</h2>
+        </div>
+
+        <div class="grid-3">
+          <!-- Berdasarkan Bentuknya -->
+          <div class="sub-card">
+            <h3>1. Berdasarkan Bentuknya</h3>
+            <div class="shape-showcase">
+              <div class="shape-item" data-shape="kokus">
+                <div class="shape-visual kokus-anim">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <strong>Kokus (Bulat)</strong>
+                <small>Monokokus, Diplokokus, Streptokokus, Stafilokokus</small>
+              </div>
+              <div class="shape-item" data-shape="basil">
+                <div class="shape-visual basil-anim">
+                  <span></span><span></span>
+                </div>
+                <strong>Basil (Batang)</strong>
+                <small>Monobasil, Diplobasil, Streptobasil</small>
+              </div>
+              <div class="shape-item" data-shape="spirilum">
+                <div class="shape-visual spirilum-anim">
+                  <svg viewBox="0 0 80 36"><path d="M5 18 Q 15 4, 25 18 T 45 18 T 65 18 T 75 18" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/></svg>
+                </div>
+                <strong>Spirilum (Spiral)</strong>
+                <small>Spiral, Vibrio (koma), Spiroseta</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Berdasarkan Dinding Sel -->
+          <div class="sub-card">
+            <h3>2. Berdasarkan Dinding Sel</h3>
+            <div class="gram-cards">
+              <div class="gram-box gram-pos-box" onclick="setGramFilter('gram-pos')">
+                <span class="gram-dot pos"></span>
+                <div>
+                  <strong>Gram Positif (Warna Ungu)</strong>
+                  <p>Lapisan peptidoglikan tebal, mempertahankan kristal violet saat pewarnaan Gram. (Klik untuk uji di lensa)</p>
+                </div>
+              </div>
+              <div class="gram-box gram-neg-box" onclick="setGramFilter('gram-neg')">
+                <span class="gram-dot neg"></span>
+                <div>
+                  <strong>Gram Negatif (Warna Merah Muda)</strong>
+                  <p>Lapisan peptidoglikan tipis dengan membran luar lipid, menyerap safranin. (Klik untuk uji di lensa)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Berdasarkan Kebutuhan Oksigen -->
+          <div class="sub-card">
+            <h3>3. Berdasarkan Kebutuhan Oksigen</h3>
+            <div class="oxygen-sim">
+              <div class="tube-wrapper">
+                <div class="test-tube">
+                  <div class="tube-label-top">O₂ Tinggi</div>
+                  <div class="bacteria-dots aerob-dots" id="tubeDots"></div>
+                  <div class="tube-label-bot">Tanpa O₂</div>
+                </div>
+              </div>
+              <div class="oxygen-controls">
+                <button class="oxy-btn active" data-oxy="aerob">
+                  <strong>Aerob</strong>
+                  <span>Memerlukan O₂ bebas untuk respirasi</span>
+                </button>
+                <button class="oxy-btn" data-oxy="anaerob">
+                  <strong>Anaerob</strong>
+                  <span>Tidak memerlukan O₂ (hidup di dasar)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 4: REPRODUKSI BAKTERI (ANIMASI INTERAKTIF) -->
+    <section class="concept-section" data-category="reproduksi">
+      <article class="card glass-panel theme-pink">
+        <div class="card-header flex-between">
+          <div>
+            <span class="pill-tag tag-pink">Perkembangbiakan</span>
+            <h2>Simulasi Reproduksi Bakteri</h2>
+          </div>
+          <div class="repro-tabs">
+            <button class="repro-tab active" data-mode="biner">1. Pembelahan Biner (Aseksual)</button>
+            <button class="repro-tab" data-mode="konjugasi">2. Konjugasi (Paraseksual)</button>
+          </div>
+        </div>
+
+        <div class="repro-stage">
+          <canvas id="reproCanvas" width="760" height="240"></canvas>
+          <div class="repro-info-bar">
+            <div id="reproDescription">
+              <strong>Pembelahan Biner (Aseksual):</strong> Terjadi pada kondisi lingkungan yang baik. Satu sel induk membelah langsung menjadi dua sel anakan yang identik secara genetik dengan cepat.
+            </div>
+            <button id="replayReproBtn" class="action-btn small">↻ Putar Ulang Animasi</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 5: METABOLISME DAN NUTRISI -->
+    <section class="concept-section" data-category="metabolisme">
+      <article class="card glass-panel theme-teal">
+        <div class="card-header">
+          <span class="pill-tag tag-teal">Fisiologi Sel</span>
+          <h2>Metabolisme dan Nutrisi Bakteri</h2>
+        </div>
+        <div class="grid-3">
+          <div class="meta-card">
+            <div class="meta-num">01</div>
+            <h3>Cara Memperoleh Energi</h3>
+            <ul>
+              <li><strong>Autotrof:</strong> Menyusun makanan sendiri menggunakan energi cahaya (<em>fotosintetik</em>) atau reaksi kimia (<em>kemolitotrof</em>).</li>
+              <li><strong>Heterotrof:</strong> Memperoleh energi dari organisme lain, baik sisa makhluk hidup (<em>saprofit</em>) maupun inang hidup (<em>parasit</em>).</li>
+            </ul>
+          </div>
+          <div class="meta-card">
+            <div class="meta-num">02</div>
+            <h3>Berdasarkan Sumber Karbon</h3>
+            <ul>
+              <li><strong>Autotrof (CO₂):</strong> Menggunakan karbon dioksida anorganik sebagai sumber karbon utama.</li>
+              <li><strong>Heterotrof (Bahan Organik):</strong> Membutuhkan senyawa karbon organik (glukosa, asam amino) dari lingkungan.</li>
+            </ul>
+          </div>
+          <div class="meta-card">
+            <div class="meta-num">03</div>
+            <h3>Jenis Metabolisme</h3>
+            <ul>
+              <li><strong>Respirasi Aerob:</strong> Pemecahan zat makanan memerlukan O₂.</li>
+              <li><strong>Respirasi Anaerob:</strong> Respirasi seluler tanpa melibatkan O₂ bebas.</li>
+              <li><strong>Fermentasi:</strong> Penguraian zat organik tanpa O₂ yang menghasilkan alkohol atau asam laktat.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 6: PERAN BAKTERI & UPAYA PENCEGAHAN -->
+    <section class="concept-section" data-category="peran">
+      <div class="grid-2">
+        <article class="card glass-panel theme-violet">
+          <div class="card-header">
+            <span class="pill-tag tag-violet">Ekologi & Kehidupan</span>
+            <h2>Peran Bakteri</h2>
+          </div>
+          <div class="role-split">
+            <div class="role-col good">
+              <h4>✅ Manfaat Bakteri</h4>
+              <ul>
+                <li><strong>Dekomposer:</strong> Menguraikan bahan organik sisa makhluk hidup.</li>
+                <li><strong>Mikrobiota Usus:</strong> Membantu pencernaan manusia (misal <em>E. coli</em>).</li>
+                <li><strong>Produksi Makanan:</strong> Pembuatan yogurt, keju, dan nata de coco.</li>
+                <li><strong>Produksi Antibiotik:</strong> Menghasilkan antibiotik alami (<em>Streptomyces</em>).</li>
+                <li><strong>Penyubur Tanah:</strong> Fiksasi nitrogen bebas oleh bakteri akar.</li>
+              </ul>
+            </div>
+            <div class="role-col bad">
+              <h4>❌ Dampak Negatif</h4>
+              <ul>
+                <li><strong>Penyebab Penyakit:</strong> Tuberkulosis, kolera, tifus, dll.</li>
+                <li><strong>Perusak Makanan:</strong> Menyebabkan pembusukan bahan pangan.</li>
+                <li><strong>Menimbulkan Keracunan:</strong> Menghasilkan racun berbahaya (misal <em>Clostridium botulinum</em>).</li>
+                <li><strong>Infeksi Tanaman:</strong> Menyebabkan penyakit layu pada tanaman budidaya.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="card glass-panel theme-sky">
+          <div class="card-header">
+            <span class="pill-tag tag-sky">Kesehatan & Sanitasi</span>
+            <h2>Upaya Pencegahan dan Pengendalian</h2>
+          </div>
+          <div class="prevention-grid">
+            <div class="prev-item">
+              <span class="prev-icon">🧼</span>
+              <div>
+                <strong>Kebersihan Diri & Lingkungan</strong>
+                <p>Membiasakan cuci tangan dengan sabun dan menjaga sanitasi lingkungan.</p>
+              </div>
+            </div>
+            <div class="prev-item">
+              <span class="prev-icon">🍲</span>
+              <div>
+                <strong>Pengolahan Makanan yang Benar</strong>
+                <p>Memasak bahan pangan hingga matang dan menyimpannya pada suhu tepat.</p>
+              </div>
+            </div>
+            <div class="prev-item">
+              <span class="prev-icon">💉</span>
+              <div>
+                <strong>Vaksinasi</strong>
+                <p>Meningkatkan kekebalan tubuh spesifik terhadap infeksi bakteri patogen.</p>
+              </div>
+            </div>
+            <div class="prev-item">
+              <span class="prev-icon">💊</span>
+              <div>
+                <strong>Penggunaan Antibiotik Rasional</strong>
+                <p>Mengkonsumsi antibiotik sesuai resep dan anjuran dokter untuk mencegah resistensi.</p>
+              </div>
+            </div>
+            <div class="prev-item">
+              <span class="prev-icon">🌱</span>
+              <div>
+                <strong>Pengendalian Bidang Pertanian</strong>
+                <p>Penerapan biopestisida ramah lingkungan dan rotasi tanaman berkala.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL KUIS INTERAKTIF -->
+  <div id="quizModal" class="modal hidden">
+    <div class="modal-content glass-panel">
+      <div class="modal-header">
+        <h2>🧪 Kuis Cepat Peta Konsep Bakteri</h2>
+        <button id="closeQuizBtn" class="close-btn">&times;</button>
+      </div>
+      <div id="quizBody">
+        <p id="quizProgress" class="quiz-progress">Pertanyaan 1 dari 5</p>
+        <h3 id="quizQuestion">Memuat soal...</h3>
+        <div id="quizOptions" class="quiz-options"></div>
+        <div id="quizFeedback" class="quiz-feedback hidden"></div>
+        <button id="nextQuestionBtn" class="action-btn hidden">Pertanyaan Berikutnya →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Media Pembelajaran Biologi Interaktif — <strong>Peta Konsep Bakteri Kelas X SMA</strong></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
